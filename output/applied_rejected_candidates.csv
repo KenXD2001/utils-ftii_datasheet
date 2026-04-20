@@ -1,0 +1,10 @@
+Application ID,Name,Email,Mobile,Registered Date,Payment Upload Date,Reference ID,DUP ID,Current Status,Payment Status,Reject Remarks
+58,AKSHAY PRANAV,akshaypranav18@gmail.com,8873855034,2026-03-11 12:12:47.832000,2026-04-15 16:32:54.007000,202600058,HG2307072,submitted,rejected,Incorrect payment receipt
+1134,Keshav Singh,keshavsingh30112004@gmail.com,9625756140,2026-03-15 04:46:16.185000,2026-04-13 10:52:52.757000,202601134,609992675961,submitted,rejected,upload your payment slip
+1361,Sonu Kumar,sk7436855@gmail.com,8252167742,2026-03-16 14:11:13.453000,2026-04-15 16:34:33.327000,202601361,GHUFE613E8FCWCBE86RT,submitted,rejected,Incorrect payment receipt
+2334,AVINASH KUMAR,sunnyavicom@gmail.com,8142655751,2026-03-23 20:48:29.286000,2026-04-15 16:30:08.767000,202602334,DUP3514974,submitted,rejected,"The payment was failed and data is not present on the ftii payment data
+"
+5395,Khushi Singh,khushisingh.ks8115@gmail.com,8057168528,2026-04-07 18:28:46.012000,2026-04-15 16:53:28.771000,202605395,300352738172,submitted,rejected,"Wrong SBI collect payment receipt uploaded.
+Candidate, Name, Email, Phone, PRN ID not found in data provided by FTII"
+5513,Ritika Goswami,ritika.goswami.101@gmail.com,8779198363,2026-04-08 16:33:48.055000,2026-04-15 17:02:13.507000,202605513,202605513,submitted,rejected,"Wrong receipt upload
+No data found inside the ftii payment datasheet with candidate name, email, PRN and mobile no"

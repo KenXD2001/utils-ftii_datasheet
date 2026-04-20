@@ -1,0 +1,256 @@
+FTII CANDIDATE APPLICATION - COMPLETE FIELDS ANALYSIS
+==========================================================
+
+1. INSTRUCTIONS PAGE
+====================
+- NO INPUT FIELDS
+- Action: "Start Application" button
+- Purpose: Information and instructions display only
+
+2. PERSONAL DETAILS PAGE
+========================
+MANDATORY FIELDS:
+- Full Name* (read-only, captured during signup)
+- Father's Name* (text, letters only)
+- Mother's Name* (text, letters only)
+- Date of Birth* (date; candidate must be at least 18 years old as of 7 April 2026)
+- Gender* (dropdown: Male / Female / Other)
+- Nationality* (dropdown: Indian / Others)
+- Specify Nationality* (text; shown and required if Nationality = Others)
+- Category* (dropdown: SC / ST / OBC-NCL / GEN-EWS / GEN-UR)
+- Color Blindness* (dropdown: Yes / No; required for Indian nationality flow)
+- Disability* (dropdown: Yes / No)
+- Scribe Required* (dropdown: Yes / No)
+
+CATEGORY-DEPENDENT FIELDS (non-General categories only):
+- Do you have category certificate?* (dropdown: Yes / No)
+- Category Proof upload* (file; when category certificate is available)
+- Application receipt upload* (file; when category certificate is not available)
+- Category declaration checkbox* (required for non-General categories)
+
+DISABILITY-DEPENDENT FIELDS (if Disability = Yes):
+- Disability Type* (dropdown populated from disability categories JSON)
+- Do you have PwD certificate?* (dropdown: Yes / No)
+- PwD Certificate Type* (dropdown; shown when Has PwD Certificate = Yes)
+- Disability Proof upload* (file; required when Disability = Yes, whether certificate exists or not)
+- Scribe Required* is still shown and required
+
+3. COMMUNICATION DETAILS PAGE
+=============================
+MANDATORY FIELDS:
+- Primary Email* (standard email format)
+- Primary Phone Number* (10 digits)
+- Present Address* (text)
+- Present State / UT* (text)
+- Present City* (text)
+- Present Pincode* (6 digits)
+
+OPTIONAL FIELDS:
+- Secondary Email (email format)
+- Secondary Phone Number (10 digits)
+- Same as Present Address (checkbox)
+
+CONDITIONAL FIELDS (shown only when "Same as Present Address" is unchecked):
+- Correspondence Address* (text)
+- Correspondence State* (text)
+- Correspondence City* (text)
+- Correspondence Pincode* (6 digits)
+
+4. QUALIFICATION DETAILS PAGE
+==============================
+MANDATORY FIELDS:
+- Qualification Type* (dropdown: matriculation_intermediate_graduation OR matriculation_diploma_graduation)
+
+GRADUATION SECTION:
+- Graduation Status* (dropdown: Completed / Appearing)
+- Specialization* (dropdown; shown when Graduation Status = Completed or Appearing)
+- State / UT* (text; shown when Graduation Status = Completed or Appearing)
+- University* (text; shown when Graduation Status = Completed or Appearing)
+- Year of Passing* / Expected Year of Passing* (text; shown when Graduation Status = Completed or Appearing)
+- Grading System* (dropdown: Percentage / Grade / CGPA; shown when Graduation Status = Completed or Appearing)
+- Percentage* (text; shown when Grading System = Percentage)
+- Grade* (text; shown when Grading System = Grade)
+- CGPA* (text; shown when Grading System = CGPA)
+- Graduation certificate / all semester marksheets upload* (file; shown when Graduation Status = Completed or Appearing)
+
+MATRICULATION (10th) SECTION:
+- 10th State* (text)
+- 10th Board* (text)
+- 10th Year of Passing* (text)
+- 10th Grading System* (dropdown: Percentage / Grade / CGPA)
+- 10th Percentage* (text; shown when Grading System = Percentage)
+- 10th Grade* (text; shown when Grading System = Grade)
+- 10th CGPA* (text; shown when Grading System = CGPA)
+- 10th Marksheet upload* (file)
+
+INTERMEDIATE (12th) SECTION [matriculation_intermediate_graduation path]:
+- 12th State* (text)
+- 12th Board* (text)
+- 12th Year of Passing* (text)
+- 12th Grading System* (dropdown: Percentage / Grade / CGPA)
+- 12th Percentage* (text; shown when Grading System = Percentage)
+- 12th Grade* (text; shown when Grading System = Grade)
+- 12th CGPA* (text; shown when Grading System = CGPA)
+- 12th Marksheet upload* (file)
+
+DIPLOMA SECTION [matriculation_diploma_graduation path]:
+- Diploma State* (text)
+- Diploma Institution* (text)
+- Diploma Stream* (text)
+- Diploma Year of Passing* (text)
+- Diploma Grading System* (dropdown: Percentage / Grade / CGPA)
+- Diploma Percentage* (text; shown when Grading System = Percentage)
+- Diploma Grade* (text; shown when Grading System = Grade)
+- Diploma CGPA* (text; shown when Grading System = CGPA)
+- Diploma Marksheet upload* (file)
+
+ADDITIONAL QUALIFICATIONS SECTION (optional):
+- Add Additional Qualification button (can add multiple rows)
+
+For each additional qualification row:
+- Qualification Name* (text)
+- State* (text)
+- Institution* (text)
+- Stream* (text)
+- Year of Passing* (text)
+- Grading System* (dropdown: Percentage / Grade / CGPA)
+- Percentage* (text; shown when Grading System = Percentage)
+- Grade* (text; shown when Grading System = Grade)
+- CGPA* (text; shown when Grading System = CGPA)
+- Qualification document upload* (file)
+
+DOCUMENT UPLOADS IN QUALIFICATION PAGE:
+- Graduation Degree Marksheet* (file)
+- 10th Marksheet* (file)
+- 12th Marksheet* (file) - required for intermediate path
+- Diploma Marksheet* (file) - required for diploma path
+
+5. SUBJECT SELECTION PAGE
+=========================
+MANDATORY FIELDS:
+- Group A Course* (dropdown)
+- Selection Type* (combination / solo / single) is determined by course selection or chosen by the user
+- Preference* (groupA / groupB; controls primary subject order)
+
+DYNAMIC COURSE BEHAVIOR:
+- If selection type is combination, Group B Course* is required
+- If selection type is solo or the selected Group A course has soloOnly=true, only Group A selection is required
+- Some Group A courses are marked solo-only; these prevent Group B selection and force solo mode
+- Course options are filtered by:
+  * Candidate disability status
+  * Candidate colour blindness status
+  * Available course combinations from backend rules
+- Preference determines whether subjectOne is Group A or Group B when both are selected
+- The page allows saving progress in draft mode with at least one selected course
+
+6. CITY PREFERENCE PAGE
+========================
+MANDATORY FIELDS:
+- First Preference City* (dropdown)
+- Second Preference City* (dropdown)
+- Third Preference City* (dropdown)
+
+VALIDATION RULES:
+- All three preferences are required
+- City choices must be unique
+- The dropdown removes already selected cities from remaining lists
+
+7. DOCUMENTS UPLOAD PAGE
+========================
+MANDATORY FIELDS:
+- Birth Proof Type* (dropdown: birth-certificate / 10th-certificate)
+- Birth Proof Document* (file)
+- ID Proof Type* (dropdown: aadhaar / pan / voter / passport / driving-licence)
+- ID Proof Document* (file)
+- Passport Size Photograph* (file; JPG/JPEG/PNG only)
+- Signature Image* (file; PDF/JPG/JPEG/PNG accepted)
+
+UPLOAD VALIDATION:
+- Birth Proof / ID Proof / Signature: PDF, JPG, JPEG, PNG, HEIC, HEIF
+- Passport Photograph: JPEG/JPG/PNG only
+- Document size range: 10KB to 2MB
+- The upload component shows completed state for each required document type
+- The Next button is enabled only when all required documents are uploaded or already present in DB
+
+8. FEE PAYMENT PAGE
+====================
+MANDATORY ACTIONS AND FIELDS:
+- Make Payment via SBI Collect (external gateway)
+- SBI Collect Reference ID is shown on screen and must be used for payment
+- Transaction ID* (text; uppercase alphanumeric and spaces; max 20 chars)
+- Payment Receipt* (file upload; PDF only)
+- Acknowledgement checkbox* (must be checked before submission)
+
+PAYMENT RECEIPT RULES:
+- File format: PDF only
+- File size: minimum 10KB, maximum 2MB
+- The receipt upload step is available after payment or when user clicks "Already paid? Upload your receipt"
+- If a receipt URL already exists, the page shows a confirmation panel for pending admin verification
+
+==========================================================
+SUMMARY OF DYNAMIC FIELD BEHAVIOR
+==================================
+
+1. PERSONAL DETAILS DYNAMICS:
+- "Specify Nationality" only appears when Nationality = Others
+- Colour blindness selection is required for Indian candidates
+- Category document upload appears only for non-General categories
+- PwD proof upload and certificate type appear only if Disability = Yes
+- Scribe requirement field is visible and required in the disability section
+
+2. QUALIFICATION DYNAMICS:
+- Graduation details are shown only when graduation status is Completed or Appearing
+- Grading system selection controls which score field is shown: percentage / grade / CGPA
+- Intermediate vs Diploma path controls which second-stage qualification fields appear
+- Additional qualification rows are truly dynamic and can be added/removed independently
+
+3. SUBJECT SELECTION DYNAMICS:
+- Course lists and selection mode are filtered by eligibility (disability and colour blindness)
+- If selected Group A is solo-only, Group B is disabled and selection type becomes solo
+- Combination selection requires both Group A and Group B
+- Preference only matters for course ordering when two courses are selected
+
+4. DOCUMENT REQUIREMENT DYNAMICS:
+- Birth proof and ID proof require a document type selection before upload
+- Passport photo file validation is stricter than general document uploads
+- The page tracks completed uploads both by current UI state and existing server documents
+
+5. PAYMENT DYNAMICS:
+- Payment step can switch between the pay page and receipt upload page
+- Existing payment details may advance the page directly to receipt upload
+- Submission is locked until both transaction ID and receipt are valid and acknowledgement is checked
+
+==========================================================
+VALIDATION RULES SUMMARY
+=========================
+
+COMMON VALIDATIONS:
+- Required fields must be populated before proceeding
+- Phone numbers must be 10 digits
+- Pin codes must be 6 digits
+- Email fields must validate as email format
+- Date of birth must satisfy the age requirement
+- File uploads must follow field-specific type and size constraints
+- Duplicate city preferences are not allowed
+- Course selection must include at least one Group A course; Group B is required for combinations
+
+FILE UPLOAD SPECIFICATIONS
+===========================
+
+ACCEPTED FORMATS:
+- PDF
+- JPEG / JPG
+- PNG
+- HEIC / HEIF (for general uploads only)
+
+FIELD-SPECIFIC FORMATS:
+- Passport photo: JPEG/JPG/PNG only
+- Payment receipt: PDF only
+
+FILE SIZE LIMITS:
+- Minimum 10KB
+- Maximum 2MB
+
+NOTES:
+- All file uploads are handled instantly by the upload components
+- The system preserves existing uploaded documents and uses them to satisfy required fields
